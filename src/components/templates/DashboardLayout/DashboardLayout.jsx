@@ -1,26 +1,26 @@
-import { useState } from "react"
-import Header from "../../organisms/Headers/Headers"
+import { Outlet } from "react-router-dom"
 import Sidebar from "../../organisms/Sidebar/Sidebar"
+import Header from "../../organisms/Headers/Headers"
+import { useState } from "react"
 
-function DashboardLayout({ children }) {
-  const [active, setActive] = useState(0)
+const DashboardLayout = () => {
   const [collapsed, setCollapsed] = useState(false)
 
   return (
-      <div >
-        <Header onToggle={() => setCollapsed(!collapsed)} />
-      <Sidebar
-        active={active}
-        setActive={setActive}
-        collapsed={collapsed}
-      />
-
-      <div
-        className={`flex-1 transition-all ${
-          collapsed ? "ml-20" : "ml-[16.66%]"
-        }`}
-      >
-        <main className="p-6">{children}</main>
+    <div className="min-h-screen  bg-gray-100">
+      <Header onToggle={() => setCollapsed(!collapsed)} />
+      <div className="flex">
+        <Sidebar collapsed={collapsed} />
+        <main
+          className={`
+            transition-all p-6
+            ${collapsed ? "ml-20" : "ml-[16.666%]"}
+            pt-6
+            w-full
+          `}
+        >
+          <Outlet />
+        </main>
       </div>
     </div>
   )

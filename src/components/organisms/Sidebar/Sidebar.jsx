@@ -1,4 +1,4 @@
-import SidebarItem from "../../molecules/SidebarItem/SidebarItem"
+import { NavLink } from "react-router-dom"
 import {
   LayoutDashboard,
   Truck,
@@ -13,37 +13,53 @@ import {
 } from "lucide-react"
 
 const menuList = [
-  { icon: <LayoutDashboard size={30} />, title: "Dashboard" },
-  { icon: <Truck size={30} />, title: "Deliveries" },
-  { icon: <Route size={30} />, title: "Trips" },
-  { icon: <LocateFixed size={30} />, title: "Tracking" },
-  { icon: <Database size={30} />, title: "Master Data" },
-  { icon: <BadgeCheck size={30} />, title: "Verification" },
-  { icon: <BarChart3 size={30} />, title: "Reports" },
-  { icon: <Wallet size={30} />, title: "Finance" },
-  { icon: <Users size={30} />, title: "Users & Roles" },
-  { icon: <Settings size={30} />, title: "Settings" },
+  { title: "Dashboard", icon: LayoutDashboard, path: "/" },
+  { title: "Deliveries", icon: Truck, path: "/deliveries" },
+  { title: "Trips", icon: Route, path: "/trips" },
+  { title: "Tracking", icon: LocateFixed, path: "/tracking" },
+  { title: "Master Data", icon: Database, path: "/master-data" },
+  { title: "Verification", icon: BadgeCheck, path: "/verification" },
+  { title: "Reports", icon: BarChart3, path: "/reports" },
+  { title: "Finance", icon: Wallet, path: "/finance" },
+  { title: "Users & Roles", icon: Users, path: "/users" },
+  { title: "Settings", icon: Settings, path: "/settings" },
 ]
 
-const Sidebar = ({ active, setActive, collapsed }) => {
+const Sidebar = ({ collapsed }) => {
   return (
     <aside
       className={`
-        bg-gray-400 h-screen fixed transition-all duration-300
+        fixed left-0 top-16 z-40
+        bg-gray-400
+        h-[calc(100vh-4rem)]
+        transition-all duration-300
         ${collapsed ? "w-20" : "w-1/6"}
       `}
     >
-      <ul className="flex flex-col gap-6 mt-9 p-4">
-        {menuList.map((menu, index) => (
-          <SidebarItem
-            key={index}
-            icon={menu.icon}
-            title={menu.title}
-            active={active === index}
-            collapsed={collapsed}
-            onClick={() => setActive(index)}
-          />
-        ))}
+      <ul className="flex flex-col gap-2 p-4">
+        {menuList.map((menu, i) => {
+          const Icon = menu.icon
+
+          return (
+            <NavLink
+              key={i}
+              to={menu.path}
+              className={({ isActive }) =>
+                `
+                flex items-center gap-3 p-3 rounded-lg text-sm
+                ${
+                  isActive
+                    ? "bg-black text-white"
+                    : "text-gray-700 hover:bg-gray-300"
+                }
+              `
+              }
+            >
+              <Icon size={15} />
+              {!collapsed && menu.title}
+            </NavLink>
+          )
+        })}
       </ul>
     </aside>
   )

@@ -4,10 +4,10 @@ import { Menu } from "lucide-react"
 
 const Header = ({ onToggle }) => {
   return (
-    <header className="p-5 px-7 flex items-center justify-between bg-black text-white">
-      <div className="font-bold text-4xl flex items-center gap-5">
+    <header className="sticky top-0 z-50 h-16 px-6 bg-black text-white flex items-center justify-between">
+      <div className="flex items-center gap-4 font-bold text-xl">
         <button onClick={onToggle}>
-          <Menu size={30} />
+          <Menu size={22} />
         </button>
         Logistics
       </div>
@@ -17,5 +17,6 @@ const Header = ({ onToggle }) => {
     </header>
   )
 }
+
 
 export default Header

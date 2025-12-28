@@ -3,7 +3,7 @@ import Input from "../../atoms/Inputs/Input"
 
 const SearchInput = () => {
   return (
-    <div className="border-2 w-1/4 bg-white rounded-lg h-10 flex items-center">
+    <div className="border-2 w-96 bg-white rounded-lg h-10 flex items-center">
       <Input
         type="search"
         placeholder="Search..."
